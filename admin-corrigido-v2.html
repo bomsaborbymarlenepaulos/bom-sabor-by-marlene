@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211e19">
+<title>Bom Sabor | Churrasqueira Take Away</title>
+<style>
+:root{--ink:#211e19;--cream:#fffaf2;--paper:#fff;--red:#a93225;--gold:#d8a44b;--green:#354b3c;--muted:#71695f;--line:#eadfce}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}button,a{cursor:pointer}a{color:inherit}.top{background:#171512;color:#f8eee0;padding:8px 5%;font-size:12px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:12px}
+nav{position:sticky;top:0;z-index:5;background:#fffdf4ed;backdrop-filter:blur(8px);padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.09em;font-size:20px;text-decoration:none}.brand-logo{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#fff}.brand small{display:block;font-size:9px;letter-spacing:.18em}
+.links{display:flex;gap:22px}.links a{text-decoration:none;font-size:14px;color:#51483d}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;padding:12px 17px;background:var(--red);color:white;text-decoration:none;font-weight:700}
+.btn:hover{filter:brightness(.92)}.btn.gold{background:var(--gold);color:#211b12}.btn.dark{background:#51483d}.btn.outline{background:white;color:var(--ink);border:1px solid var(--line)}
+.hero{background:#211e19;color:#fff;min-height:440px;padding:65px 9%;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.hero h1{font:700 clamp(38px,5vw,68px)/1.04 Georgia,serif;margin:16px 0}.hero h1 em{color:#e4b45e;font-style:normal}.hero p{color:#e4dbce;max-width:530px;margin-bottom:24px}
+.logo-art{min-height:260px;border:1px solid #806b4b;border-radius:48% 48% 12px 12px;background:radial-gradient(ellipse at center,#65513a,#30271e 62%,#211e19);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#e4b45e;text-align:center;padding:20px}
+.logo-art strong{font:700 45px Georgia,serif}.logo-art span{font-size:11px;letter-spacing:.2em}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;background:#eee3d1;padding:24px 7%;text-align:center}.features b,.features span{display:block}.features b{font:700 19px Georgia}.features span{font-size:13px;color:#6b6257}
+section{padding:65px 7%}.section-title{text-align:center;max-width:720px;margin:0 auto 34px}.section-title .eyebrow{color:var(--red)}h2{font:700 clamp(30px,4vw,44px)/1.1 Georgia,serif;margin:10px 0}.section-title p{color:var(--muted)}
+.menu-wrap{max-width:1150px;margin:auto}.menu-group{margin:28px 0}.menu-group h3{font:700 24px Georgia;border-bottom:2px solid #e5d7c3;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #34271910}.product img,.placeholder{width:100%;height:190px;object-fit:cover;display:block}.placeholder{display:grid;place-items:center;background:#eee3d1;color:#92754a;font:700 24px Georgia}
+.product-body{padding:14px}.product h4{margin:0 0 5px;font-size:17px}.product p{color:var(--muted);margin:0 0 8px;font-size:14px}.price{color:var(--red);font-weight:800}
+.empty{max-width:700px;margin:20px auto;background:#fff;padding:24px;border-radius:10px;text-align:center;color:var(--muted)}
+.specials{background:#f1e8da}.special-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.special-grid article{background:#fff;border-radius:9px;padding:20px}.special-grid h3{font:700 21px Georgia;color:var(--red);margin:0 0 8px}.special-grid p{margin:5px 0;color:#5e574e;font-size:14px}
+.hours{max-width:950px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}.hour{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line)}.hour span{text-align:right}.hours aside{background:#eee3d1;border-radius:10px;padding:25px}.hours aside h3{font:700 23px Georgia;margin:0}
+.cta{background:#263b30;color:white;text-align:center;padding:60px 7%}.cta h2{color:white}.cta p{max-width:650px;margin:0 auto 22px;color:#e1e8e0}
+footer{background:#171512;color:#ddd2c4;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+.admin{display:none;min-height:100vh;background:#f3eee6;padding:20px}.admin.active{display:block}.admin-head{max-width:1050px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel{max-width:1050px;margin:18px auto;background:#fff;border-radius:14px;padding:25px;box-shadow:0 8px 30px #30201010}.panel h1{font:700 32px Georgia;margin:8px 0}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.muted{color:var(--muted);font-size:14px}.editor{background:#faf6ef;border:1px solid var(--line);border-radius:10px;padding:18px;margin:20px 0}.editor h2{font-size:25px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.field{display:block;font-weight:700;font-size:14px;margin:10px 0}.field input,.field select,.field textarea{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #d9d0c4;border-radius:6px;background:white}.field.full{grid-column:1/-1}.check{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:14px}.check input{width:auto}.preview{max-width:150px;max-height:120px;object-fit:cover;border-radius:6px;display:block;margin:10px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.admin-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.admin-item img,.no-photo{width:62px;height:58px;object-fit:cover;border-radius:6px;background:#eee3d1}.no-photo{display:grid;place-items:center;font-size:10px}.grow{flex:1}.admin-item small{display:block;color:var(--muted)}.mini{padding:8px 10px;border:1px solid #ddd0bf;border-radius:5px;background:#fff}.danger{color:#a93225}.notice{padding:10px;background:#e9f4e8;border-radius:6px;color:#24512d}.local-note{font-size:12px;color:#776b5e;background:#f7f0e5;padding:12px;border-radius:7px;margin-top:18px}
+@media(max-width:780px){.links{display:none}.hero{grid-template-columns:1fr;padding:48px 7%}.logo-art{min-height:190px}.grid,.special-grid{grid-template-columns:repeat(2,1fr)}.hours{grid-template-columns:1fr}}
+@media(max-width:520px){.brand-logo{width:46px;height:46px}.top{font-size:10px}.brand{font-size:16px}.nav .btn{font-size:12px;padding:10px}.features{grid-template-columns:1fr}.section{padding:48px 5%}.grid,.special-grid{grid-template-columns:1fr 1fr;gap:10px}.product img,.placeholder{height:130px}.product-body{padding:10px}.product h4{font-size:14px}.product p{font-size:12px}.product-body .price{font-size:13px}.hour{font-size:13px}.panel{padding:16px}.panel-top{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-item{flex-wrap:wrap}.grow{min-width:55%}footer{align-items:flex-start;flex-direction:column}}
+
+.admin-wrap{max-width:1050px;margin:30px auto;padding:0 16px}.panel{background:#fff;border-radius:14px;padding:25px;box-shadow:0 8px 30px #30201010;margin:18px auto}.panel h1{font:700 32px Georgia;margin:8px 0}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.muted{color:var(--muted);font-size:14px}.editor{background:#faf6ef;border:1px solid var(--line);border-radius:10px;padding:18px;margin:20px 0}.editor h2{font-size:25px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.field{display:block;font-weight:700;font-size:14px;margin:10px 0}.field input,.field select,.field textarea{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #d9d0c4;border-radius:6px;background:white}.field.full{grid-column:1/-1}.check{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:14px}.preview{max-width:150px;max-height:120px;object-fit:cover;border-radius:6px;display:block;margin:10px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.admin-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.admin-item img,.no-photo{width:62px;height:58px;object-fit:cover;border-radius:6px;background:#eee3d1}.no-photo{display:grid;place-items:center;font-size:10px}.grow{flex:1}.admin-item small{display:block;color:var(--muted)}.mini{padding:8px 10px;border:1px solid #ddd0bf;border-radius:5px;background:#fff}.danger{color:#a93225}.notice{padding:10px;background:#e9f4e8;border-radius:6px;color:#24512d}.error{padding:10px;background:#fae8e5;border-radius:6px;color:#8b241a}.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}.admin-tab{border:1px solid #d9d0c4;background:#fff;color:var(--ink);padding:12px 16px;border-radius:8px;font-weight:700}.admin-tab.active{background:var(--ink);color:#fff}.category-panel{background:#faf6ef;border:1px solid var(--line);border-radius:12px;padding:22px}.category-panel[hidden],#productsPanel[hidden]{display:none!important}.login{max-width:440px;margin:8vh auto;background:white;border-radius:14px;padding:28px;box-shadow:0 8px 30px #30201018}.login h1{font:700 30px Georgia}.login input{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;margin:6px 0 14px}.login label{font-weight:bold;font-size:14px}.hidden{display:none!important}
+
+</style>
+</head>
+
+<body>
+<div class="top"><span>BOM SABOR · ÁREA RESERVADA</span><span>GESTÃO ONLINE</span></div>
+<div id="loginPanel" class="login">
+ <div class="eyebrow">Acesso reservado</div><h1>Administração Bom Sabor</h1>
+ <p class="muted">Inicia sessão com o email e a palavra-passe de administrador.</p>
+ <form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" required><label>Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><button class="btn" style="width:100%" type="submit">Entrar</button></form>
+ <div id="loginMessage"></div>
+</div>
+<div id="adminApp" class="hidden">
+ <div class="admin-wrap">
+  <div class="panel-top"><div><div class="eyebrow">Painel privado</div><h1>Gestão do Bom Sabor</h1><p class="muted" id="signedInAs"></p></div><div class="actions"><a class="btn outline" href="./index.html">Ver website</a><button class="btn dark" id="logoutBtn">Terminar sessão</button></div></div>
+  <div class="panel">
+   <div id="notice"></div>
+   <div class="admin-tabs"><button class="admin-tab active" id="tabProducts" type="button">🍽️ Gerir pratos</button><button class="admin-tab" id="tabCategories" type="button">📁 Adicionar / modificar categorias</button></div>
+   <div id="productsPanel">
+    <div class="panel-top"><div><h2>Os teus pratos</h2><p class="muted">Adiciona, altera ou elimina pratos. As alterações são publicadas online.</p></div><button class="btn" id="newBtn">+ Adicionar prato</button></div>
+    <form id="editor" class="editor hidden">
+     <h2 id="editorTitle">Novo prato</h2>
+     <div class="fields">
+      <label class="field">Nome do prato<input id="pName" required maxlength="80"></label>
+      <label class="field">Categoria<select id="pCategory"></select></label>
+      <label class="field" id="dayField">Dia da semana<select id="pDay"><option value="terca">Terça-feira</option><option value="quarta">Quarta-feira</option><option value="quinta">Quinta-feira</option><option value="sexta">Sexta-feira</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option></select></label>
+      <label class="field">Preço (€)<input id="pPrice" type="number" min="0" step="0.01" placeholder="Ex.: 8.50"></label>
+      <label class="field">Fotografia<input id="pPhoto" type="file" accept="image/*"></label>
+      <label class="field full">Descrição<textarea id="pDescription" rows="2"></textarea></label>
+     </div>
+     <img id="photoPreview" class="preview hidden" alt="Pré-visualização">
+     <label class="check"><input id="pAvailable" type="checkbox" checked> Disponível no website</label>
+     <div class="actions"><button class="btn" type="submit">Guardar prato</button><button class="btn dark" type="button" id="cancelBtn">Cancelar</button></div>
+    </form>
+    <h2 style="font:700 23px Georgia;margin-top:28px">Pratos guardados</h2><div id="adminList"></div>
+   </div>
+   <section id="categoriesPanel" class="category-panel" hidden>
+    <div class="eyebrow">Organização da ementa</div><h2>Adicionar ou modificar categorias</h2>
+    <p class="muted">Renomear uma categoria também atualiza os pratos associados. Para eliminar uma categoria, primeiro move ou elimina os pratos que a utilizam.</p>
+    <div class="fields"><label class="field">Nome da nova categoria<input id="newCategory" maxlength="50" placeholder="Ex.: Grelhados"></label><div class="field" style="display:flex;align-items:end"><button class="btn" id="addCategoryBtn" type="button">+ Adicionar categoria</button></div></div>
+    <h3>Categorias existentes</h3><div id="categoryList"></div>
+   </section>
+  </div>
+ </div>
+</div>
+<script>
+window.__bomSaborAdminModuleReady = false;
+(function(){
+  const form = document.getElementById("loginForm");
+  if (!form) return;
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    window.setTimeout(function() {
+      if (!window.__bomSaborAdminModuleReady) {
+        const box = document.getElementById("loginMessage");
+        if (box) box.innerHTML = '<p class="error">O módulo de autenticação não carregou. Verifica a ligação à internet e tenta atualizar a página.</p>';
+      }
+    }, 1200);
+  });
+})();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = {
+ apiKey:"AIzaSyDshabUxVRuAMdshm3NO9RoZeJdUtU6CO0",
+ authDomain:"stock-churrasqueira.firebaseapp.com",
+ databaseURL:"https://stock-churrasqueira-default-rtdb.firebaseio.com",
+ projectId:"stock-churrasqueira",
+ storageBucket:"stock-churrasqueira.firebasestorage.app",
+ messagingSenderId:"24966269043",
+ appId:"1:24966269043:web:fe5787d7b49d7e6f544206",
+ measurementId:"G-RSTC7F48X2"
+};
+// IMPORTANTE: substituir pelo email exato da conta administradora criada no Firebase Authentication.
+const ADMIN_EMAIL="almamagnifica10@gmail.com";
+const DEFAULT_CATEGORIES=["Pratos do dia","Frango de churrasco","Fritos e salgados","Sandes","Kebab","Encomendas especiais","Bebidas","Sobremesas"];
+const DAYS=[["terca","Terça-feira"],["quarta","Quarta-feira"],["quinta","Quinta-feira"],["sexta","Sexta-feira"],["sabado","Sábado"],["domingo","Domingo"]];
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getDatabase(app), dataRef=ref(db,"siteData");
+let items=[],categories=[...DEFAULT_CATEGORIES],editingId=null,pendingPhoto="",unsubscribeData=null;
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const euro=v=>v===null||v===""||v===undefined?"":Number(v).toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
+function notice(msg,error=false){$("notice").innerHTML=`<p class="${error?"error":"notice"}">${safe(msg)}</p>`}
+function loginMessage(msg,error=true){$("loginMessage").innerHTML=`<p class="${error?"error":"notice"}">${safe(msg)}</p>`}
+function setAdminTab(which){const products=which==="products";$("productsPanel").hidden=!products;$("categoriesPanel").hidden=products;$("tabProducts").classList.toggle("active",products);$("tabCategories").classList.toggle("active",!products)}
+function renderSelect(){const old=$("pCategory").value;$("pCategory").innerHTML=categories.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");if(categories.includes(old))$("pCategory").value=old;toggleDay()}
+function toggleDay(){$("dayField").style.display=$("pCategory").value==="Pratos do dia"?"block":"none"}
+function renderAdmin(){
+ $("adminList").innerHTML=items.length?items.map(p=>`<div class="admin-item">${p.photo?`<img src="${p.photo}" alt="">`:'<div class="no-photo">Sem foto</div>'}<div class="grow"><b>${safe(p.name)}</b><small>${safe(p.category)}${p.day?" · "+(DAYS.find(d=>d[0]===p.day)?.[1]||""):""} · ${euro(p.price)||"Preço não definido"} · ${p.available===false?"Oculto":"Disponível"}</small></div><button class="mini" data-edit="${safe(p.id)}">Editar</button><button class="mini danger" data-delete="${safe(p.id)}">Eliminar</button></div>`).join(""):'<p class="muted">Ainda não adicionaste pratos.</p>';
+ $("adminList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
+ $("adminList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
+}
+function renderCategories(){$("categoryList").innerHTML=categories.map(c=>`<div class="admin-item"><div class="grow"><b>${safe(c)}</b><small>${items.filter(p=>p.category===c).length} prato(s) associado(s)</small></div>${c==="Pratos do dia"?"<span class='muted'>Categoria fixa</span>":`<button class="mini" data-rename="${safe(c)}">Renomear</button><button class="mini danger" data-remove="${safe(c)}">Eliminar</button>`}</div>`).join("");$("categoryList").querySelectorAll("[data-rename]").forEach(b=>b.onclick=()=>renameCategory(b.dataset.rename));$("categoryList").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>deleteCategory(b.dataset.remove))}
+function renderAll(){renderSelect();renderAdmin();renderCategories()}
+async function saveData(){await set(dataRef,{items,categories,updatedAt:Date.now()})}
+function newProduct(){editingId=null;pendingPhoto="";$("editor").reset();$("pAvailable").checked=true;$("photoPreview").classList.add("hidden");$("editorTitle").textContent="Adicionar prato";$("editor").classList.remove("hidden");renderSelect()}
+function editProduct(id){const p=items.find(x=>x.id===id);if(!p)return;editingId=id;pendingPhoto=p.photo||"";$("pName").value=p.name;$("pCategory").value=p.category;$("pDay").value=p.day||"terca";$("pPrice").value=p.price??"";$("pDescription").value=p.description||"";$("pAvailable").checked=p.available!==false;$("photoPreview").src=pendingPhoto;$("photoPreview").classList.toggle("hidden",!pendingPhoto);$("editorTitle").textContent="Editar prato";$("editor").classList.remove("hidden");toggleDay()}
+function cancelEdit(){$("editor").reset();$("editor").classList.add("hidden");$("photoPreview").classList.add("hidden");editingId=null;pendingPhoto=""}
+$("pPhoto").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/"))return notice("Seleciona um ficheiro de imagem.",true);const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,1000/im.width);const c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);pendingPhoto=c.toDataURL("image/jpeg",.72);$("photoPreview").src=pendingPhoto;$("photoPreview").classList.remove("hidden")};im.src=reader.result};reader.readAsDataURL(f)});
+$("pCategory").addEventListener("change",toggleDay);
+$("newBtn").onclick=newProduct;$("cancelBtn").onclick=cancelEdit;
+$("tabProducts").onclick=()=>setAdminTab("products");$("tabCategories").onclick=()=>setAdminTab("categories");
+$("addCategoryBtn").onclick=async()=>{const name=$("newCategory").value.trim();if(!name)return notice("Escreve o nome da categoria.",true);if(name.toLowerCase()==="todas"||categories.some(c=>c.toLowerCase()===name.toLowerCase()))return notice("Essa categoria já existe ou é um nome reservado.",true);categories.push(name);try{await saveData();$("newCategory").value="";renderAll();notice("Categoria adicionada e publicada online.")}catch(e){categories.pop();notice("Não foi possível guardar. Confirma as regras do Firebase.",true)}};
+async function renameCategory(old){const val=prompt("Novo nome da categoria:",old);if(val===null)return;const name=val.trim();if(!name||name.toLowerCase()==="todas"||categories.some(c=>c!==old&&c.toLowerCase()===name.toLowerCase()))return notice("Nome inválido ou já existente.",true);const oldCats=[...categories],oldItems=items;categories=categories.map(c=>c===old?name:c);items=items.map(p=>p.category===old?{...p,category:name}:p);try{await saveData();renderAll();notice("Categoria e pratos associados atualizados.")}catch(e){categories=oldCats;items=oldItems;notice("Falha ao guardar a alteração.",true)}}
+async function deleteCategory(name){if(name==="Pratos do dia")return notice("A categoria Pratos do dia é fixa.",true);if(items.some(p=>p.category===name))return notice("Esta categoria ainda tem pratos. Move ou elimina esses pratos primeiro.",true);if(!confirm(`Eliminar a categoria "${name}"?`))return;const old=[...categories];categories=categories.filter(c=>c!==name);try{await saveData();renderAll();notice("Categoria eliminada.")}catch(e){categories=old;notice("Falha ao eliminar categoria.",true)}}
+$("editor").addEventListener("submit",async e=>{e.preventDefault();const category=$("pCategory").value,day=category==="Pratos do dia"?$("pDay").value:null;if(category==="Pratos do dia"&&items.filter(p=>p.category===category&&p.day===day&&p.id!==editingId).length>=2)return notice("Este dia já tem dois pratos. Edita ou elimina um antes de adicionar outro.",true);const p={id:editingId||("p"+Date.now()),name:$("pName").value.trim(),category,day,description:$("pDescription").value.trim(),price:$("pPrice").value===""?null:Number($("pPrice").value),photo:pendingPhoto,available:$("pAvailable").checked};const old=items;items=editingId?items.map(x=>x.id===editingId?p:x):[...items,p];try{await saveData();cancelEdit();renderAll();notice("Prato guardado e publicado online.")}catch(err){items=old;notice("Não foi possível guardar. Verifica as regras e o armazenamento do Firebase.",true)}});
+async function deleteProduct(id){const p=items.find(x=>x.id===id);if(!p||!confirm(`Eliminar "${p.name}"?`))return;const old=items;items=items.filter(x=>x.id!==id);try{await saveData();renderAll();notice("Prato eliminado e sincronizado.")}catch(e){items=old;notice("Não foi possível eliminar o prato.",true)}}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=$("loginForm").querySelector('button[type="submit"]');
+ button.disabled=true; button.textContent="A entrar…";
+ try {
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ } catch(err) {
+  loginMessage("Falha no login ("+(err.code||"erro desconhecido")+"). Confirma o email e a palavra-passe no Firebase Authentication.");
+ } finally {
+  button.disabled=false; button.textContent="Entrar";
+ }
+});
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ if(unsubscribeData){unsubscribeData();unsubscribeData=null}
+ if(!user){$("adminApp").classList.add("hidden");$("loginPanel").classList.remove("hidden");return}
+ if(ADMIN_EMAIL.startsWith("SUBSTITUIR_")||user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){await signOut(auth);loginMessage("Esta conta não está autorizada como administradora. Confirma o email autorizado no ficheiro admin.html.");return}
+ $("loginPanel").classList.add("hidden");$("adminApp").classList.remove("hidden");$("signedInAs").textContent="Sessão iniciada: "+user.email;
+ unsubscribeData=onValue(dataRef,snap=>{const d=snap.val()||{};items=Array.isArray(d.items)?d.items:[];categories=Array.isArray(d.categories)&&d.categories.length?d.categories:[...DEFAULT_CATEGORIES];renderAll()},err=>notice("Erro ao ler a base de dados. Confirma as regras Firebase.",true));
+});
+window.__bomSaborAdminModuleReady = true;
+</script>
+</body></html>
